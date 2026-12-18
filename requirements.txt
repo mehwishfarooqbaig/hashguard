@@ -1,0 +1,9 @@
+# HashGuard runtime requirements
+# -----------------------------
+# HashGuard uses only the Python standard library (hashlib, hmac, secrets,
+# argparse, getpass, etc.), so there are no required third-party packages.
+# Requires Python 3.8+
+
+# Optional development tools (uncomment if you want them):
+# pytest>=7.0
+# flake8>=6.0
