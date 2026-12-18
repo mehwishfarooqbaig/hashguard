@@ -1,4 +1,4 @@
-# HashGuard
+# hashguard
 
 **A lightweight command-line toolkit for hashing, file-integrity checking, password-strength analysis, and secure password handling.**
 
