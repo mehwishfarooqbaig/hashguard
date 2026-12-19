@@ -34,6 +34,10 @@ COMMON = {
     "football", "123123", "password1", "pakistan", "qwerty123", "000000",
 }
 
+# Common "leetspeak" substitutions, so P@ssw0rd is treated like password.
+LEET = str.maketrans({"@": "a", "4": "a", "3": "e", "1": "i", "0": "o",
+                      "$": "s", "5": "s", "7": "t"})
+
 
 def die(message: str):
     """Print a clean error message and exit (no traceback)."""
@@ -154,7 +158,16 @@ def cmd_strength(args):
         issues.append("repeated characters (e.g. aaa)")
     if re.search(r"(0123|1234|2345|3456|4567|5678|6789|abcd|qwer)", pw.lower()):
         issues.append("contains a simple sequence")
-    if re.fullmatch(r"[A-Za-z]+\d{1,4}", pw):
+    # Catch common passwords disguised with extra digits/symbols or
+    # leetspeak, e.g. Password123!, P@ssw0rd, welcome2024
+    stripped = re.sub(r"[\d\W_]+$", "", pw.lower())   # drop trailing digits/symbols
+    core = stripped.translate(LEET)                      # undo leetspeak
+    disguised = (core in common or pw.lower().translate(LEET) in common) \
+        and pw.lower() not in common
+    if disguised:
+        issues.append("a common password with digits/symbols/substitutions "
+                      "added (e.g. Password123!)")
+    if re.fullmatch(r"[A-Za-z]+\d{1,4}[^\w\s]?", pw):
         issues.append("word followed by digits is a very common pattern")
 
     if pw.lower() in common:
@@ -169,6 +182,8 @@ def cmd_strength(args):
         rating = "VERY STRONG"
     if issues and rating in ("STRONG", "VERY STRONG"):
         rating = "FAIR"  # patterns reduce real-world strength
+    if disguised and rating != "VERY WEAK":
+        rating = "WEAK"  # an attacker's wordlist already covers these tricks
 
     print(f"Length        : {len(pw)}")
     print(f"Est. entropy  : {entropy:.1f} bits (upper bound for random passwords)")
