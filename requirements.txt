@@ -7,3 +7,4 @@
 # Optional development tools (uncomment if you want them):
 # pytest>=7.0
 # flake8>=6.0
+customtkinter
