@@ -170,3 +170,13 @@ Issues and pull requests are welcome. Please keep contributions defensive and ed
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE) for details.
+## GUI (Dashboard)
+
+HashGuard ka ek graphical interface bhi hai, jis mein password strength check, file hashing aur file verification ek dashboard mein nazar aati hai. Is se HTML report bhi export hoti hai.
+
+![HashGuard GUI](screenshot.png)
+
+**Chalane ka tareeqa:**
+
+    pip install -r requirements.txt
+    py hashguard_gui.py
